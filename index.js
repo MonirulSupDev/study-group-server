@@ -6,6 +6,12 @@ const cookieParser = require('cookie-parser');
 const { MongoClient, ObjectId } = require("mongodb");
 const app = express();
 const port = process.env.PORT || 5000;
+const isProd = process.env.NODE_ENV === 'production';
+const cookieOptions = {
+    httpOnly: true,
+    secure: isProd,
+    sameSite: isProd ? 'none' : 'lax',
+};
 
 app.use(cors({
     origin: [
@@ -53,19 +59,11 @@ const submittedAssignmentCollection = studyGroupDB.collection("submittedAssignme
 app.post("/jwt", logger, async (req, res) => {
     const user = req.body;
     const token = jwt.sign(user, process.env.ACCESS_TOKEN_SECRET, { expiresIn: '1h' });
-    res
-        .cookie('token', token, {
-            httpOnly: true,
-            secure: false,
-            sameSite: 'lax'
-        })
-        .send({ success: true });
+    res.cookie('token', token, cookieOptions).send({ success: true });
 });
 //Logout user/ Clear cookie
 app.post('/logout', async (req, res) => {
-    res
-        .clearCookie('token', { maxAge: 0, secure: true, sameSite: 'none' })
-        .send({ success: true });
+    res.clearCookie('token', cookieOptions).send({ success: true });
 });
 
 // Inserting user data to mongodb
