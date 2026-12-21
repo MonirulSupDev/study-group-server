@@ -10,6 +10,8 @@ const port = process.env.PORT || 5000;
 app.use(cors({
     origin: [
         'http://localhost:5173',
+        'https://group-study-cfa1e.web.app',
+        'https://group-study-cfa1e.firebaseapp.com',
     ],
     credentials: true,
 }));
@@ -18,7 +20,6 @@ app.use(cookieParser());
 
 // Middleware
 const logger = async (req, res, next) => {
-    console.log("Called:", req.hostname, req.originalUrl);
     next();
 }
 
@@ -185,4 +186,4 @@ app.listen(port, () => {
     console.log(`Study group server is running on port ${port}`);
 })
 
-module.exports = { app }
+module.exports = app;
