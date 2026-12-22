@@ -50,7 +50,6 @@ const verifyToken = (req, res, next) => {
 // MongoDB
 
 const client = new MongoClient(process.env.MONGO_URI);
-console.log('MONGO_URI set:', Boolean(process.env.MONGO_URI), 'env:', process.env.VERCEL_ENV);
 
 const studyGroupDB = client.db("studyGroupDB");
 const userCollection = studyGroupDB.collection("users");
